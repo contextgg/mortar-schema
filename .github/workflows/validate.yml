@@ -1,0 +1,58 @@
+name: Validate Schema
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON structure
+        run: |
+          python3 -c "
+          import json, sys
+
+          with open('schema.json') as f:
+              schema = json.load(f)
+
+          required_keys = ['schema_version', 'engine_commit', 'generated_at', 'types', 'enums', 'components', 'tags', 'entity_types', 'map_settings']
+          missing = [k for k in required_keys if k not in schema]
+          if missing:
+              print(f'Missing required keys: {missing}', file=sys.stderr)
+              sys.exit(1)
+
+          # Validate components reference valid types
+          valid_types = set(schema['types'].keys()) | {'float', 'int', 'bool'} | set(schema['enums'].keys())
+          for comp_name, comp in schema['components'].items():
+              for field_name, field in comp.get('fields', {}).items():
+                  if field['type'] not in valid_types:
+                      print(f'{comp_name}.{field_name} has unknown type: {field[\"type\"]}', file=sys.stderr)
+                      sys.exit(1)
+
+          # Validate entity_types reference valid components
+          valid_components = set(schema['components'].keys())
+          for et_name, et in schema['entity_types'].items():
+              for comp in et.get('default_components', []):
+                  if comp not in valid_components:
+                      print(f'entity_type {et_name} references unknown component: {comp}', file=sys.stderr)
+                      sys.exit(1)
+
+          # Validate semver format
+          import re
+          if not re.match(r'^\d+\.\d+\.\d+$', schema['schema_version']):
+              print(f'Invalid schema_version: {schema[\"schema_version\"]}', file=sys.stderr)
+              sys.exit(1)
+
+          print(f'Schema v{schema[\"schema_version\"]} is valid')
+          print(f'  {len(schema[\"components\"])} components')
+          print(f'  {len(schema[\"enums\"])} enums')
+          print(f'  {len(schema[\"entity_types\"])} entity types')
+          "
+
+      - name: Validate TypeScript declarations exist
+        run: test -f schema.d.ts

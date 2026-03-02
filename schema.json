@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0.0",
+  "engine_commit": "f41bc91",
+  "generated_at": "2026-03-02T14:13:56Z",
+  "types": {
+    "vec2": {
+      "kind": "array",
+      "element": "float",
+      "length": 2
+    },
+    "vec3": {
+      "kind": "array",
+      "element": "float",
+      "length": 3
+    },
+    "vec4": {
+      "kind": "array",
+      "element": "float",
+      "length": 4
+    },
+    "quat": {
+      "kind": "array",
+      "element": "float",
+      "length": 4
+    },
+    "rgba": {
+      "kind": "array",
+      "element": "float",
+      "length": 4
+    }
+  },
+  "enums": {
+    "AIStateType": {
+      "values": [
+        "idle",
+        "chase",
+        "attack",
+        "dead"
+      ],
+      "default": "idle"
+    },
+    "PhysicsType": {
+      "values": [
+        "static",
+        "dynamic"
+      ],
+      "default": "static"
+    },
+    "PhysicsShape": {
+      "values": [
+        "box",
+        "sphere"
+      ],
+      "default": "box"
+    },
+    "MeshType": {
+      "values": [
+        "cube",
+        "plane",
+        "humanoid"
+      ],
+      "default": "cube"
+    }
+  },
+  "components": {
+    "transform": {
+      "display_name": "Transform",
+      "category": "core",
+      "required": true,
+      "fields": {
+        "position": {
+          "type": "vec3",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ui": {
+            "min": -1000,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "rotation": {
+          "type": "quat",
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ui": {
+            "min": -1,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        "scale": {
+          "type": "vec3",
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ui": {
+            "min": 0.01,
+            "max": 100,
+            "step": 0.1
+          }
+        }
+      }
+    },
+    "angular_velocity": {
+      "display_name": "Angular Velocity",
+      "category": "core",
+      "fields": {
+        "axis": {
+          "type": "vec3",
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "ui": {
+            "min": -1,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        "speed": {
+          "type": "float",
+          "default": 1.0,
+          "ui": {
+            "min": -20,
+            "max": 20,
+            "step": 0.1
+          }
+        }
+      }
+    },
+    "directional_light": {
+      "display_name": "Directional Light",
+      "category": "lighting",
+      "fields": {
+        "direction": {
+          "type": "vec3",
+          "default": [
+            -0.5,
+            -1.0,
+            -0.3
+          ],
+          "ui": {
+            "min": -1,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        "color": {
+          "type": "vec3",
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "default": 1.0,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.1
+          }
+        }
+      }
+    },
+    "point_light": {
+      "display_name": "Point Light",
+      "category": "lighting",
+      "fields": {
+        "color": {
+          "type": "vec3",
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "default": 1.0,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.1
+          }
+        },
+        "radius": {
+          "type": "float",
+          "default": 10.0,
+          "ui": {
+            "min": 0,
+            "max": 200,
+            "step": 1
+          }
+        }
+      }
+    },
+    "health": {
+      "display_name": "Health",
+      "category": "gameplay",
+      "fields": {
+        "current": {
+          "type": "float",
+          "default": 100.0,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "max": {
+          "type": "float",
+          "default": 100.0,
+          "ui": {
+            "min": 1,
+            "max": 10000,
+            "step": 1
+          }
+        }
+      }
+    },
+    "ai_state": {
+      "display_name": "AI State",
+      "category": "gameplay",
+      "fields": {
+        "state": {
+          "type": "AIStateType",
+          "default": "idle"
+        },
+        "detect_range": {
+          "type": "float",
+          "default": 20.0,
+          "ui": {
+            "min": 0,
+            "max": 200,
+            "step": 1
+          }
+        },
+        "attack_range": {
+          "type": "float",
+          "default": 3.0,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        },
+        "move_speed": {
+          "type": "float",
+          "default": 4.0,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        },
+        "attack_cooldown": {
+          "type": "float",
+          "default": 1.0,
+          "ui": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1
+          }
+        },
+        "cooldown_timer": {
+          "type": "float",
+          "default": 0.0,
+          "runtime_only": true
+        }
+      }
+    },
+    "particle_emitter": {
+      "display_name": "Particle Emitter",
+      "category": "effects",
+      "fields": {
+        "start_color": {
+          "type": "vec4",
+          "default": [
+            1.0,
+            0.8,
+            0.2,
+            1.0
+          ]
+        },
+        "end_color": {
+          "type": "vec4",
+          "default": [
+            1.0,
+            0.2,
+            0.0,
+            0.0
+          ]
+        },
+        "burst_count": {
+          "type": "int",
+          "default": 10,
+          "ui": {
+            "min": 1,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "emit_timer": {
+          "type": "float",
+          "default": 0.0,
+          "runtime_only": true
+        },
+        "emit_interval": {
+          "type": "float",
+          "default": 0.0,
+          "ui": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1
+          }
+        },
+        "start_size": {
+          "type": "float",
+          "default": 0.3,
+          "ui": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1
+          }
+        },
+        "end_size": {
+          "type": "float",
+          "default": 0.0,
+          "ui": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1
+          }
+        },
+        "lifetime": {
+          "type": "float",
+          "default": 0.5,
+          "ui": {
+            "min": 0.01,
+            "max": 30,
+            "step": 0.1
+          }
+        },
+        "speed": {
+          "type": "float",
+          "default": 5.0,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 0.5
+          }
+        },
+        "active": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    "spawner_config": {
+      "display_name": "Spawner Config",
+      "category": "gameplay",
+      "fields": {
+        "spawn_interval": {
+          "type": "float",
+          "default": 5.0,
+          "ui": {
+            "min": 0.1,
+            "max": 60,
+            "step": 0.5
+          }
+        },
+        "spawn_radius": {
+          "type": "float",
+          "default": 15.0,
+          "ui": {
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "max_enemies": {
+          "type": "int",
+          "default": 10,
+          "ui": {
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "enemy_mesh": {
+          "type": "int",
+          "default": 0
+        },
+        "enemy_material": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    "material": {
+      "display_name": "Material",
+      "category": "rendering",
+      "fields": {
+        "base_color": {
+          "type": "rgba",
+          "default": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "emissive": {
+          "type": "rgba",
+          "default": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "roughness": {
+          "type": "float",
+          "default": 0.5,
+          "ui": {
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        },
+        "metallic": {
+          "type": "float",
+          "default": 0.0,
+          "ui": {
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        }
+      }
+    },
+    "physics": {
+      "display_name": "Physics",
+      "category": "physics",
+      "fields": {
+        "type": {
+          "type": "PhysicsType",
+          "default": "static"
+        },
+        "shape": {
+          "type": "PhysicsShape",
+          "default": "box"
+        },
+        "half_extents": {
+          "type": "vec3",
+          "default": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "ui": {
+            "min": 0.01,
+            "max": 100,
+            "step": 0.1
+          },
+          "condition": "shape == box"
+        },
+        "radius": {
+          "type": "float",
+          "default": 0.5,
+          "ui": {
+            "min": 0.01,
+            "max": 100,
+            "step": 0.1
+          },
+          "condition": "shape == sphere"
+        }
+      }
+    }
+  },
+  "tags": {
+    "Enemy": {
+      "display_name": "Enemy"
+    }
+  },
+  "entity_types": {
+    "geometry": {
+      "display_name": "Geometry",
+      "default_components": [
+        "transform",
+        "material",
+        "physics"
+      ],
+      "default_mesh": "cube"
+    },
+    "point_light": {
+      "display_name": "Point Light",
+      "default_components": [
+        "transform",
+        "point_light"
+      ]
+    },
+    "directional_light": {
+      "display_name": "Directional Light",
+      "default_components": [
+        "transform",
+        "directional_light"
+      ]
+    },
+    "player_spawn": {
+      "display_name": "Player Spawn",
+      "default_components": [
+        "transform"
+      ]
+    },
+    "enemy_spawn": {
+      "display_name": "Enemy Spawn",
+      "default_components": [
+        "transform",
+        "health",
+        "ai_state"
+      ]
+    },
+    "destructible": {
+      "display_name": "Destructible",
+      "default_components": [
+        "transform",
+        "material",
+        "physics",
+        "health"
+      ],
+      "default_mesh": "cube"
+    },
+    "spawner": {
+      "display_name": "Spawner",
+      "default_components": [
+        "transform",
+        "spawner_config"
+      ]
+    },
+    "particle_emitter": {
+      "display_name": "Particle Emitter",
+      "default_components": [
+        "transform",
+        "particle_emitter"
+      ]
+    }
+  },
+  "map_settings": {
+    "ambient_color": {
+      "type": "rgba",
+      "default": [
+        0.1,
+        0.1,
+        0.15,
+        1
+      ]
+    },
+    "gravity": {
+      "type": "vec3",
+      "default": [
+        0,
+        -9.81,
+        0
+      ]
+    }
+  }
+}
